@@ -22,6 +22,8 @@ services:
       #- VITE_API_URL=http://localhost:8080
     volumes:
       - ./frontend:/app
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
     depends_on:
       - backend
     restart: always
