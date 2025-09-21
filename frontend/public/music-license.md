@@ -1,0 +1,1 @@
+https://ende.app/en/standard-license

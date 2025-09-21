@@ -1,0 +1,27 @@
+version: "3.9"
+services:
+  backend:
+    build: ./backend
+    container_name: llm-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - DEFAULT_MODEL=${DEFAULT_MODEL}
+      - CRITIC_MODEL=${CRITIC_MODEL}
+    volumes:
+      - ./backend:/app
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: llm-frontend
+    ports:
+      - "8080:8080"
+    #environment:
+      #- VITE_API_URL=http://localhost:8080
+    volumes:
+      - ./frontend:/app
+    depends_on:
+      - backend
+    restart: always
