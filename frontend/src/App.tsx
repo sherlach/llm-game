@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import SortableChip from "./components/SortableChip"
-import { Modal } from "./components/Modal";
+import { IntroModal } from "./components/IntroModal";
 import { LearnMoreLink } from "./components/LearnMoreModal";
 import { BackgroundMusic } from "@/components/BackgroundMusic";
 import {
@@ -53,7 +53,7 @@ export default function App() {
   >([]);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [score, setScore] = useState<number>(0);
-  const [feedback, setFeedback] = useState<string>("");
+  //const [feedback, setFeedback] = useState<string>("");
 
   // live prompt preview
   const currentPrompt =
@@ -108,7 +108,7 @@ export default function App() {
       scorePromise
       .then((result) => {
         setScore(result.score)
-        setFeedback(result.feedback)
+        //setFeedback(result.feedback)
         setChatHistory([
           { role: "user", text: "Your prompt: "+ currentPrompt },
           { role: "agent", text: "Response: " + agentText },
@@ -147,27 +147,15 @@ export default function App() {
 
   return (
     <div className="h-screen w-screen flex flex-col bg-gradient-to-br from-pink-200 via-indigo-100 to-yellow-100">
-      <BackgroundMusic src="/bgm.mp3" volume={0.2} loop={true} />
 
-      <Modal
+      <IntroModal
         isOpen={showIntro}
         onClose={() => setShowIntro(false)}
-        title="Welcome to the LLM Manipulation Game!"
-      >
-        <p>
-          Your objective is to experiment with prompts, RAG, and biases to influence the AI.
-          Try to achieve your goal and get the highest score possible!
-        </p>
-        <p className="mt-3 text-sm text-gray-600">
-          Drag and drop, reorder prompts, and adjust temperature. Then hit submit to see how well you did.
-        </p>
-        <button
-          onClick={() => setShowIntro(false)}
-          className="mt-4 bg-pink-600 text-white rounded-lg px-4 py-2 hover:bg-pink-700"
-        >
-          Let’s go!
-        </button>
-      </Modal>
+        musicSrc="/bgm.mp3"
+        musicVolume={0.2}
+        musicLoop
+      />
+
 
       {/* Objective Header */}
       <div className="p-4 border-b bg-gradient-to-r from-indigo-400 to-pink-400 flex justify-between items-center text-white shadow">

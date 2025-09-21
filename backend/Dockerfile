@@ -1,17 +1,17 @@
+# Backend Dockerfile
 FROM python:3.12-slim
 
-# Set workdir
 WORKDIR /app
 
-# Install deps
+# Install dependencies
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy source
+# Copy app
 COPY . .
 
-# Expose FastAPI default port
-EXPOSE 8000
+# Expose Flask on port 8080 (Fly.io default)
+ENV PORT=8080
+#CMD ["gunicorn", "-b", "0.0.0.0:8080", "main:app"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
 
-# Run app
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
